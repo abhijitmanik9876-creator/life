@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 🥂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #1c1c1c, #000);
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #e6d3a3;
+}
+
+/* Gold dust */
+.dust {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: gold;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: rise 9s linear infinite;
+}
+
+@keyframes rise {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Card */
+.card {
+  text-align: center;
+  max-width: 650px;
+  padding: 45px;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,215,0,0.25);
+  border-radius: 22px;
+  box-shadow: 0 0 50px rgba(255,215,0,0.15);
+  z-index: 2;
+}
+
+.hidden { display: none; }
+
+button {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  padding: 16px 48px;
+  border-radius: 60px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #c9a24d, #f7e7b4);
+  color: #111;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.name {
+  font-size: 28px;
+  color: #f7e7b4;
+  margin-bottom: 30px;
+}
+
+.signature {
+  margin-top: 30px;
+  font-size: 20px;
+  font-style: italic;
+  color: #f7e7b4;
+}
+
+p {
+  font-size: 20px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* Champagne icon */
+.glass {
+  font-size: 42px;
+  margin-bottom: 10px;
+  animation: clink 1.6s infinite alternate;
+}
+
+@keyframes clink {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Gold Dust -->
+<script>
+for(let i=0;i<70;i++){
+  const d=document.createElement("div");
+  d.className="dust";
+  d.style.left=Math.random()*100+"vw";
+  d.style.animationDuration=(Math.random()*6+6)+"s";
+  document.body.appendChild(d);
+}
+</script>
+
+<!-- Start Screen -->
+<div class="card" id="start">
+  <button onclick="start()">🥂 Raise a Glass</button>
+</div>
+
+<!-- Main Screen -->
+<div class="card hidden" id="main">
+  <div class="glass">🥂</div>
+  <h1>Happy New Year</h1>
+
+  <div class="name">To My Beautiful Life Partner, <strong>Jyoti</strong></div>
+
+  <p id="text"></p>
+
+  <div class="signature">— Yours always, <strong>Abhijit</strong></div>
+</div>
+
+<script>
+const message = `
+As the year turns and the night grows quiet,
+I find myself grateful for one constant — you.
+
+Jyoti, you are my calm,
+my confidence,
+and my home in every season.
+
+Every challenge feels lighter,
+every success feels richer,
+because I share it with you.
+
+This year, and every year after,
+I choose you —
+with intention, respect, and love.
+
+May our days be strong,
+our nights be warm,
+and our bond timeless.
+
+Happy New Year, my forever. 🥂
+`;
+
+let i = 0;
+
+function start(){
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+  typeWriter();
+}
+
+function typeWriter(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 45);
+  }
+}
+</script>
+
+</body>
+</html>
